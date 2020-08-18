@@ -34,7 +34,7 @@ OSTRICH utilizes a text-based input file format which specifies that configurati
 With a few exceptions (which will be explicitly noted in the following text) the basic format for a line of input in the ostIn.txt file is:
 </p>
 
-`<variable>	<value>`
+<p align="center">`<variable>	<value>`</p>
 
 <p align="justify">
 Where <variable> is the name of the configuration variable (e.g. ProgramType) and <value> is the user-selected value for the variable (e.g. ParticleSwarm). The whitespace separating <variable> and <value> can be any number of spaces or tab characters. Inside ostIn.txt, the OSTRICH configuration variables are organized into groups and each group is described below in its own section.
@@ -46,6 +46,17 @@ Although the list of ostIn.txt configuration groups is rather extensive, most of
 <p align="justify">
 Comment lines in the OSTRICH input files have the '#’'symbol as the first character. These lines are ignored and allow the user to make the input file more readable and disable configuration parameters or observations without completely deleting the corresponding lines. A sample comment line is given below in Listing 1. More examples can be found in the demonstration files distributed with the OSTRICH program and these are described in Section 5.
 <\p>
+
+<p align="center">
+```
+#
+# These are some example comment lines. It’s a good 
+# idea to include comments in the input file to 
+# describe the intent of your configuration 
+# choices.
+#
+```
+**Example 1: Comment Lines**</p>
 
 ## Case sensitivity
 <p align="justify">
