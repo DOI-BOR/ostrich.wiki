@@ -47,7 +47,7 @@ Although the list of ostIn.txt configuration groups is rather extensive, most of
 Comment lines in the OSTRICH input files have the '#’'symbol as the first character. These lines are ignored and allow the user to make the input file more readable and disable configuration parameters or observations without completely deleting the corresponding lines. A sample comment line is given below in Listing 1. More examples can be found in the demonstration files distributed with the OSTRICH program and these are described in Section 5.
 <\p>
 
-<p align="center">
+
 ```
 #
 # These are some example comment lines. It’s a good 
@@ -56,7 +56,7 @@ Comment lines in the OSTRICH input files have the '#’'symbol as the first char
 # choices.
 #
 ```
-**Example 1: Comment Lines**</p>
+**Example 1: Comment Lines**
 
 ## Case sensitivity
 <p align="justify">
