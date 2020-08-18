@@ -56,7 +56,7 @@ Comment lines in the OSTRICH input files have the '#’'symbol as the first char
 # choices.
 #
 ```
-**Example 1: Comment Lines**
+<p align="center">**Example 1: Comment Lines**</p>
 
 ## Case sensitivity
 <p align="justify">
@@ -65,55 +65,80 @@ Variable names and group tags in the OSTRICH input file are case sensitive; e.g.
 
 ## Basic configuration
 <p align="justify">
-The “Basic Configuration” variables describe the modeling program that is to be optimized or calibrated and identify the optimization (or regression) algorithm that OSTRICH should use. In addition, there are a number of optional basic configuration variables that effect various aspects of the OSTRICH program. Listing 2 summarizes the syntax for the variables that make up the basic configuration group. The third column of text is enclosed in brackets (i.e. “[   ]”) and provides the default settings for each variable. Only the first two columns (i.e. variable and desired value) should be included in an actual input file. An example syntactically correct configuration of the basic group is given in Listing 4. Users can “cut-and-paste” Listing 4 and edit as needed for their particular problem. Listing 3 and Listing 5 provide list of possible values for the TelescopingStrategy and ProgramType variables, respectively. Users interested in the details of the telescoping strategies are referred to the publication by Matott et al (2013).
+The “Basic Configuration” variables describe the modeling program that is to be optimized or calibrated and identify the optimization (or regression) algorithm that OSTRICH should use. In addition, there are a number of optional basic configuration variables that effect various aspects of the OSTRICH program. Listing 2 summarizes the syntax for the variables that make up the basic configuration group. The third column of text is enclosed in brackets (i.e. “[   ]”) and provides the default settings for each variable. Only the first two columns (i.e. variable and desired value) should be included in an actual input file. An example syntactically correct configuration of the basic group is given in Listing 4. Users can “cut-and-paste” Listing 4 and edit as needed for their particular problem. Listing 3 and Listing 5 provide list of possible values for the TelescopingStrategy and ProgramType variables, respectively. Users interested in the details of the telescoping strategies are referred to the publication by Matott et al (2013).</p>
 
+```
+# essential variables
+ProgramType       see_listing_5       [Levenberg-Marquardt]
+ModelExecutable   name_of_model       [no default]
+ModelSubdir       name_of_subdir      [.]
+ObjectiveFunction wsse/gcop           [wsse]
+
+# useful optional variables
+PreserveBestModel    name_of_script   [no default]
+PreserveModelOutput  yes/no/name_of_script [no]
+OstrichWarmStart     yes/no           [no]
+NumDigitsOfPrecision val_from_1_to_32 [6]
+TelescopingStrategy  see_listing_3    [none]
+RandomSeed           value            [randomly assigned]
+OnObsError           quit/value       [quit]
+
+# experimental or less common optional variables
+CheckSensitivities    yes/no          [no]
+SuperMUSE             yes/no          [no]
+OstrichCaching        yes/no          [no]
+BoxCoxTransformation  value           [1.00]
+ModelOutputRedirectionFile  filename  [OstExeOut.txt]
+```
+<p align="centr">**Example 2: Basic Configuration Groups**</p>
+
+<p align="justify">
 Values for the “ModelExecutable” and “PreserveBestModel” variables can include be fully qualified paths or relative paths and should reference an executable file, batch file, or script file. If a path or file contains spaces the value should be enclosed in double quotes (i.e. “   “).
 
-Note: the basic configuration group is the only group in the OSTRICH input file that does not have a corresponding “Begin…” and “End…” group tag. As such these variables can be placed anywhere within the input file. However, since these are the first variable processed by OSTRICH, a good convention to follow is to place these variables at the beginning of the file and avoid mixing them in with the other groups.
-ProgramType: This variable tells OSTRICH which algorithm should be used to perform the optimization or calibration.
+*Note: the basic configuration group is the only group in the OSTRICH input file that does not have a corresponding “Begin…” and “End…” group tag. As such these variables can be placed anywhere within the input file. However, since these are the first variable processed by OSTRICH, a good convention to follow is to place these variables at the beginning of the file and avoid mixing them in with the other groups.*
 
-ModelExecutable: Specifies the model executable or driver program or script. If the executable is in the same directory as the working directory from which the program is executed, then the path information may be omitted.
+**ProgramType**: This variable tells OSTRICH which algorithm should be used to perform the optimization or calibration.
 
-ModelSubdir: When running in parallel, users must specify a working subdirectory to prevent parallel runs from clobbering each other’s input and output files. If set to any value other than ’.’ (i.e. the default), the value of ModelSubdir will cause OSTRICH to create unique subdirectories for the model runs of each parallel processor. The subdirectory names are created by concatenating the ModelSubdir value with each processors MPI id number.
+**ModelExecutable**: Specifies the model executable or driver program or script. If the executable is in the same directory as the working directory from which the program is executed, then the path information may be omitted.
 
-ObjectiveFunction: The objective function to be optimized, either WSSE (weighted sum of squared error) calibration or GCOP (General-purpose Constrained Optimization Platform).
+**ModelSubdir**: When running in parallel, users must specify a working subdirectory to prevent parallel runs from clobbering each other’s input and output files. If set to any value other than ’.’ (i.e. the default), the value of ModelSubdir will cause OSTRICH to create unique subdirectories for the model runs of each parallel processor. The subdirectory names are created by concatenating the ModelSubdir value with each processors MPI id number.
 
-PreserveBestModel: A user-supplied script or executable that is run by OSTRICH every time a new best parameter set is discovered.
+**ObjectiveFunction**: The objective function to be optimized, either WSSE (weighted sum of squared error) calibration or GCOP (General-purpose Constrained Optimization Platform).
 
-PreserveModelOutput: If set to "yes" OSTRICH will make copies of files associated with each model run and preserved files will be stored directories named "runNNN", when NNN is a counter that is incremented after each model run. For example, the files for the first model run will be copied into a directory named run1, and files from the second run copied into a directory named run2, and so on. Alternatively, users can provide the name of a script or executable. This script will be run after the completion of each model run and can be used, for example, to filter results so that only model runs deemed important by the user are preserved (e.g. non-dominated solutions in a multi-objective context). Note that the preservation script provided by the user must take care of creating directories and copying any files that are to be saved. OSTRICH will pass the following arguments to the user-defined script:
+**PreserveBestModel**: A user-supplied script or executable that is run by OSTRICH every time a new best parameter set is discovered.
 
-•	rank – The zero-based processor id of the processor that invoked the script.
-•	trial – For multi-start algorithms (i.e. DDSAU, MS-GML, and PSO-GML) the trial argument indicates which multi-start trial is currently underway. For all other algorithms the trial argument is set to 0.
+**PreserveModelOutput**: If set to "yes" OSTRICH will make copies of files associated with each model run and preserved files will be stored directories named "runNNN", when NNN is a counter that is incremented after each model run. For example, the files for the first model run will be copied into a directory named run1, and files from the second run copied into a directory named run2, and so on. Alternatively, users can provide the name of a script or executable. This script will be run after the completion of each model run and can be used, for example, to filter results so that only model runs deemed important by the user are preserved (e.g. non-dominated solutions in a multi-objective context). Note that the preservation script provided by the user must take care of creating directories and copying any files that are to be saved. OSTRICH will pass the following arguments to the user-defined script:
 
-•	counter – The current count of model runs completed for the given rank and trial.
+* rank – The zero-based processor id of the processor that invoked the script.
+* trial – For multi-start algorithms (i.e. DDSAU, MS-GML, and PSO-GML) the trial argument indicates which multi-start trial is currently underway. For all other algorithms the trial argument is set to 0.
+* counter – The current count of model runs completed for the given rank and trial.
+* objective function category (ofcat) – A text string that categorizes the objective function value associated with the completed model run. User-defined model preservation scripts may wish to take different actions depending on the ofcat setting. Possible values are given below:
+  * best – For single-objective algorithms, an ofcat value of “best” indicates that the completed model run is the best solution obtained so far.
+  * behavioral – For uncertainty-based algorithms, an ofcat value of “behavioral” indicates that the completed model run is a behavioral solution.
+  * non-behavioral – For uncertainty-based algorithms, an ofcat value of “non-behavioral” indicates that the completed model run is a non-behavioral solution.
+  * dominated – For multi-objective algorithms, an ofcat value of “dominated” indicates that the completed model run is a dominated solution.
+  * non-dominated – For multi-objective algorithms, an ofcat value of “non-dominated” indicates that the completed model run is a non-dominated solution based on the model runs that have completed so far. Note that a non-dominated solution may become dominated later in a search.
+  * other – An ofcat value of “other” indicates that the completed model run does not fit into any of the previously listed categories. For example, in a single-objective algorithm this would indicate that the completed model run is not the best solution obtained so far.
 
-•	objective function category (ofcat) – A text string that categorizes the objective function value associated with the completed model run. User-defined model preservation scripts may wish to take different actions depending on the ofcat setting. Possible values are given below:
-o	best – For single-objective algorithms, an ofcat value of “best” indicates that the completed model run is the best solution obtained so far.
-o	behavioral – For uncertainty-based algorithms, an ofcat value of “behavioral” indicates that the completed model run is a behavioral solution.
-o	non-behavioral – For uncertainty-based algorithms, an ofcat value of “non-behavioral” indicates that the completed model run is a non-behavioral solution.
-o	dominated – For multi-objective algorithms, an ofcat value of “dominated” indicates that the completed model run is a dominated solution.
-o	non-dominated – For multi-objective algorithms, an ofcat value of “non-dominated” indicates that the completed model run is a non-dominated solution based on the model runs that have completed so far. Note that a non-dominated solution may become dominated later in a search.
-o	other – An ofcat value of “other” indicates that the completed model run does not fit into any of the previously listed categories. For example, in a single-objective algorithm this would indicate that the completed model run is not the best solution obtained so far.
+* OstrichWarmStart: If set to "yes" OSTRICH will read the contents of any previously created "OstModel" output files and use the entries therein to restart an optimization or calibration exercise.
 
-OstrichWarmStart: If set to "yes" OSTRICH will read the contents of any previously created "OstModel" output files and use the entries therein to restart an optimization or calibration exercise.
+* NumDigitsOfPrecision: This specifies the precision of values written to OSTRICH output files.
 
-NumDigitsOfPrecision: This specifies the precision of values written to OSTRICH output files.
+* TelescopingStrategy: If selected, this optional setting will cause parameter bounds to become increasingly smaller as an optimization or calibration proceeds.
 
-TelescopingStrategy: If selected, this optional setting will cause parameter bounds to become increasingly smaller as an optimization or calibration proceeds.
+* RandomSeed: This variable can be used to control the random seed OSTRICH uses when generating random numbers.
 
-RandomSeed: This variable can be used to control the random seed OSTRICH uses when generating random numbers.
+* OnObsError: This variable controls how OSTRICH behaves when a model fails to generate all of the expected output for a WSSE calibration. If set to "quit", OSTRICH will abort if it ever fails to parse an observation from user-specified output files. If set to a value, OSTRICH will use the value as a placeholder observation value if it can't read a given observation from model output.
 
-OnObsError: This variable controls how OSTRICH behaves when a model fails to generate all of the expected output for a WSSE calibration. If set to "quit", OSTRICH will abort if it ever fails to parse an observation from user-specified output files. If set to a value, OSTRICH will use the value as a placeholder observation value if it can't read a given observation from model output.
+* CheckSensitivities: If this variable is set to "yes", OSTRICH will perform a pre-calibration step to calculate parameter sensitivities (i.e. changes in simulated equivalent observations with respect to changes in parameters). 
 
-CheckSensitivities: If this variable is set to "yes", OSTRICH will perform a pre-calibration step to calculate parameter sensitivities (i.e. changes in simulated equivalent observations with respect to changes in parameters). 
+* SuperMUSE: If set to "yes", OSTRICH will interface with EPA SuperMUSE tasker-client approach to parallel computing.
 
-SuperMUSE: If set to "yes", OSTRICH will interface with EPA SuperMUSE tasker-client approach to parallel computing.
+* OstrichCaching: If set to "yes", OSTRICH will examine "OstModel" output files prior to running a given model configuration to see if the associated parameter set has already been evaluated.
 
-OstrichCaching: If set to "yes", OSTRICH will examine "OstModel" output files prior to running a given model configuration to see if the associated parameter set has already been evaluated.
+* BoxCoxTransformation: If set to a value other than "1", OSTRICH will apply a Box-Cox power transformation on each calibration residual. The user-supplied value is used as the exponent for the transformation.
 
-BoxCoxTransformation: If set to a value other than "1", OSTRICH will apply a Box-Cox power transformation on each calibration residual. The user-supplied value is used as the exponent for the transformation.
-
-ModelOutputRedirectionFile: This variable allows users to override the default name (i.e. OstExeOut.txt) of the file where OSTRICH will redirect model output that would normally be displayed on a console screen (i.e. stderr and stdout). Bit buckets (e.g. /dev/null or NUL) are supported, making it possible to discard console output entirely. 
+* ModelOutputRedirectionFile: This variable allows users to override the default name (i.e. OstExeOut.txt) of the file where OSTRICH will redirect model output that would normally be displayed on a console screen (i.e. stderr and stdout). Bit buckets (e.g. /dev/null or NUL) are supported, making it possible to discard console output entirely. 
 
 ## File pairs
 A file pair consists of a template file and a corresponding model input file. The contents of the template file should be identical to the paired model input file except that values of optimization (or calibration) parameters are replaced with unique parameter names defined in the Parameters section. During optimization, OSTRICH uses the template files to create syntactically correct model input files in preparation of running the model at different parameter values. Section (@@) describes this process in detail. The general syntax for the File Pair group is given in Listing 6 along with a concrete example. 
