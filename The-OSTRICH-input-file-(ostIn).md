@@ -101,6 +101,44 @@ Values for the “ModelExecutable” and “PreserveBestModel” variables can i
 
 <b>ProgramType</b>: This variable tells OSTRICH which algorithm should be used to perform the optimization or calibration.
 
+
+| Options for ProgramType     | Algorithm Description           |
+|-----------------------------|---------------------------------|
+|GeneticAlgorithm             |   See Table 1 (RGA)             |
+|BinaryGeneticAlgorithm       |   See Table 1 (BGA)             |
+|ShuffledComplexEvolution     |   See Table 1 (SCE)             |
+|BisectionAlgorithm           |   See Table 1 (BIS)             |
+|SamplingAlgorithm            |   See Table 1 (BBBC)            |
+|ParticleSwarm                |   See Table 1 (PSO)             |
+|APPSO                        |   See Table 1 (APPSO)           |
+|PSO-GML                      |   See Table 1 (PSO-GML)         |
+|SimulatedAnnealing           |   See Table 1 (CSA)             |
+|DiscreteSimulatedAnnealing   |   See Table 1 (DSA)             |
+|VanderbiltSimulatedAnnealing |   See Table 1 (VSA)             |
+|Levenberg-Marquardt          |   See Table 1 (GML)             |
+|GML-MS                       |   See Table 1 (MSGML)           |
+|Powell                       |   See Table 1 (POWL)            |
+|Steepest-Descent             |   See Table 1 (STPDSC)          |
+|Fletcher-Reeves              |   See Table 1 (FLRV)            |
+|RegressionStatistics         |   Compute regression statistics |
+|Jacobian                     |   Compute Jacobian matrix       |
+|Hessian                      |   Compute Hessian matrix        |
+|Gradient                     |   Compute Gradient information  |
+|ModelEvaluation              |   Process InitParams group      |
+|GridAlgorithm                |   See Table 1 (GRID)            |
+|DDS                          |   See Table 1 (DDS)             |
+|DDSAU                        |   See Table 1 (DDS-AU)          |
+|ParallelDDS                  |   See Table 1 (PDDS)            |
+|DiscreteDDS                  |   See Table 1 (DDDS)            |
+|GLUE                         |   See Table 1 (GLUE)            |
+|RejectionSampler             |   See Table 1 (RJSMP)           |
+|MetropolisSampler            |   See Table 1 (MCMC)            |
+|SMOOTH                       |   See Table 1 (SMOOTH)          |
+|PADDS                        |   See Table 1 (PADDS)           |
+|ParaPADDS                    |   See Table 1 (ParaPADDS)       |
+|BEERS                        |   See Table 1 (BEERS)           |
+<p align="center"><b>Table 1: Supported Values for the Program Type Option</p>
+
 <b>ModelExecutable</b>: Specifies the model executable or driver program or script. If the executable is in the same directory as the working directory from which the program is executed, then the path information may be omitted.
 
 <b>ModelSubdir</b>: When running in parallel, users must specify a working subdirectory to prevent parallel runs from clobbering each other’s input and output files. If set to any value other than ’.’ (i.e. the default), the value of ModelSubdir will cause OSTRICH to create unique subdirectories for the model runs of each parallel processor. The subdirectory names are created by concatenating the ModelSubdir value with each processors MPI id number.
@@ -149,8 +187,44 @@ Values for the “ModelExecutable” and “PreserveBestModel” variables can i
 
 <b>ModelOutputRedirectionFile</b>: This variable allows users to override the default name (i.e. OstExeOut.txt) of the file where OSTRICH will redirect model output that would normally be displayed on a console screen (i.e. stderr and stdout). Bit buckets (e.g. /dev/null or NUL) are supported, making it possible to discard console output entirely. 
 
+```
+# essential variables
+ProgramType       ParticleSwarm
+ModelExecutable   “C:\My Folder\My_Model.exe”
+ModelSubdir       mod
+ObjectiveFunction GCOP
+
+# useful optional variables
+PreserveBestModel    “C:\My Folder\Save_Best.bat”
+PreserveModelOutput  no
+OstrichWarmStart     yes
+NumDigitsOfPrecision 8
+TelescopingStrategy  none
+RandomSeed           100
+OnObsError           quit
+
+# experimental or less common optional variables
+CheckSensitivities    yes
+SuperMUSE             no
+OstrichCaching        no
+BoxCoxTransformation  1.00
+ModelOutputRedirectionFile  ModelOutput.stdout
+```
+<p align="center"><b>Example 3: Example of a Syntactically Correct Basic Configuration Group</b> Variables set to default values could be omitted or commented out</p>
+
 ## File pairs
 A file pair consists of a template file and a corresponding model input file. The contents of the template file should be identical to the paired model input file except that values of optimization (or calibration) parameters are replaced with unique parameter names defined in the Parameters section. During optimization, OSTRICH uses the template files to create syntactically correct model input files in preparation of running the model at different parameter values. Section (@@) describes this process in detail. The general syntax for the File Pair group is given in Listing 6 along with a concrete example. 
+
+```
+BeginFilePairs
+<template1><sep><input1>
+<template2><sep><input2>
+.
+.
+.
+<templateN><sep><inputN>
+EndFilePairs
+```
 
 As shown in Listing 6, BeginFilePairs and EndFilePairs are parsing tags that wrap a list of file name pairs such that <template1> ... <templateN> are the names of the template files corresponding to the <input1> ... <inputN> model input files, and <sep> is a separator that tells OSTRICH when one filename ends and the next begins. Valid file name separators are the semi-colon character ’;’ and the TAB character. Spaces are not valid separator characters because OSTRICH allows spaces within file names.
 
